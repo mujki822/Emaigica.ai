@@ -1,0 +1,17 @@
+{
+  "name": "kaamwala-marketplace",
+  "version": "1.0.0",
+  "description": "KaamWala - local physical workers marketplace",
+  "main": "src/app.js",
+  "scripts": {
+    "dev": "node src/app.js",
+    "start": "NODE_ENV=production node src/app.js",
+    "check": "node --check src/app.js && node --check src/data/seed.js && node --check src/routes/web.js"
+  },
+  "dependencies": {
+    "body-parser": "^1.20.3",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "morgan": "^1.10.0"
+  }
+}

@@ -1,0 +1,8 @@
+<%- include('../partials/header', { title: 'Jobs Listing' }) %>
+<div class="row-between"><h1>Local Jobs</h1><a class="btn" href="/jobs/post">Post Job</a></div>
+<div class="grid cards">
+<% jobs.forEach(j=>{ %>
+<article class="card"><h3><%= j.title %> <% if(j.urgency==='Urgent'){ %><span class="badge">Urgent</span><% } %></h3><p><%= j.category %> • <%= j.location || j.city %></p><p>Budget ₹<%= j.budget %> • <%= j.status %></p><p><%= j.description %></p><a class="btn small" href="/chat">Apply Interest</a></article>
+<% }) %>
+</div>
+<%- include('../partials/footer') %>

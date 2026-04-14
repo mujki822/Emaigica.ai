@@ -1,0 +1,13 @@
+<%- include('../partials/header', { title: 'Customer Dashboard' }) %>
+<h1>Customer Dashboard</h1>
+<div class="grid cards">
+  <article class="card"><h3>Posted Jobs</h3><p><%= postedJobs.length %></p></article>
+  <article class="card"><h3>Active Bookings</h3><p><%= bookings.length %></p></article>
+  <article class="card"><h3>Saved Workers</h3><p>4 (placeholder)</p></article>
+  <article class="card"><h3>Payment History</h3><p>Placeholder Ready</p></article>
+</div>
+<h2>Your Jobs</h2>
+<% postedJobs.forEach(j=>{ %><article class="card"><h3><%= j.title %></h3><p><%= j.status %> • ₹<%= j.budget %></p></article><% }) %>
+<h2>Notifications</h2>
+<% notifications.forEach(n=>{ %><article class="card"><p><%= n.text %></p></article><% }) %>
+<%- include('../partials/footer') %>

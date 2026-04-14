@@ -1,0 +1,16 @@
+<%- include('../partials/header', { title: 'Messaging & Chatbot' }) %>
+<h1>Messaging & Chatbot</h1>
+<p>Customer aur worker yahan job details discuss kar sakte hain. AI chatbot negotiation helper enabled (placeholder logic).</p>
+<div class="chat-layout">
+  <aside class="card"><h3>Conversations</h3><% bookings.forEach(b=>{ %><p>Booking <%= b.id %> - <%= b.status %></p><% }) %></aside>
+  <section class="card"><h3>Messages</h3><% messages.forEach(m=>{ %><p><strong><%= m.from %>:</strong> <%= m.text %></p><% }) %>
+    <form method="post" action="/chat/send" class="form-grid">
+      <input name="bookingId" placeholder="Booking ID" required />
+      <input name="from" placeholder="From user ID" required />
+      <input name="to" placeholder="To user ID" required />
+      <input name="text" placeholder="Type message" required />
+      <button class="btn">Send</button>
+    </form>
+  </section>
+</div>
+<%- include('../partials/footer') %>

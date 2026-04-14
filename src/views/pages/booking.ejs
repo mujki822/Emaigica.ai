@@ -1,0 +1,12 @@
+<%- include('../partials/header', { title: 'Booking Tracking' }) %>
+<h1>Booking <%= booking.id %></h1>
+<div class="grid cards">
+<article class="card"><h3>Status</h3><p><%= booking.status %></p><p>Pending • Accepted • In Progress • Completed • Cancelled</p></article>
+<article class="card"><h3>Date/Time</h3><p><%= booking.schedule %></p></article>
+<article class="card"><h3>Worker</h3><p><%= worker.name %> (<%= worker.category %>)</p></article>
+<article class="card"><h3>Customer</h3><p><%= customer.name %></p></article>
+<article class="card"><h3>Location</h3><p><%= job.location || job.city %></p></article>
+<article class="card"><h3>Amount</h3><p>₹<%= booking.amount %> (payment placeholder)</p></article>
+</div>
+<p><strong>Notes:</strong> <%= booking.notes %></p>
+<%- include('../partials/footer') %>
