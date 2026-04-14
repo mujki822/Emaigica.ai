@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title || appName %></title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="container nav-wrap">
+    <a href="/" class="brand">🛠️ <%= appName %></a>
+    <nav>
+      <a href="/workers">Workers</a>
+      <a href="/jobs">Jobs</a>
+      <a href="/chat">Chatbot</a>
+      <a href="/customer/dashboard">Customer</a>
+      <a href="/worker/dashboard">Worker</a>
+      <a href="/admin">Admin</a>
+      <a class="btn small" href="/auth/login">Login</a>
+    </nav>
+  </div>
+</header>
+<main class="container">

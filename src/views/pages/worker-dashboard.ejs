@@ -1,0 +1,13 @@
+<%- include('../partials/header', { title: 'Worker Dashboard' }) %>
+<h1>Worker Dashboard</h1>
+<div class="grid cards">
+  <article class="card"><h3>Profile Completion</h3><p>86%</p></article>
+  <article class="card"><h3>Job Requests</h3><p><%= bookings.length %></p></article>
+  <article class="card"><h3>Earnings</h3><p>₹47,000 (placeholder)</p></article>
+  <article class="card"><h3>Verification</h3><p><%= worker.verified ? 'Approved' : 'Pending' %></p></article>
+</div>
+<h2>Accepted Jobs</h2>
+<% bookings.forEach(b=>{ %><article class="card"><p>Booking <%= b.id %> • <%= b.status %> • <a href="/bookings/<%= b.id %>">Track</a></p></article><% }) %>
+<h2>Reviews Received</h2>
+<% reviews.forEach(r=>{ %><article class="card"><p>⭐ <%= r.stars %> - <%= r.text %></p></article><% }) %>
+<%- include('../partials/footer') %>

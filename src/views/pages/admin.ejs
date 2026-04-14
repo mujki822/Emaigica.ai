@@ -1,0 +1,14 @@
+<%- include('../partials/header', { title: 'Admin Panel' }) %>
+<h1>Admin Panel</h1>
+<div class="grid cards">
+  <article class="card"><h3>Total Users</h3><p><%= stats.users %></p></article>
+  <article class="card"><h3>Workers</h3><p><%= stats.workers %></p></article>
+  <article class="card"><h3>Customers</h3><p><%= stats.customers %></p></article>
+  <article class="card"><h3>Jobs</h3><p><%= stats.jobs %></p></article>
+  <article class="card"><h3>Bookings</h3><p><%= stats.bookings %></p></article>
+</div>
+<h2>Verify Worker Profiles</h2>
+<% workers.forEach(w=>{ %><article class="card"><p><%= w.name %> - <%= w.verified ? 'Verified' : 'Pending' %> <button>Approve/Reject</button></p></article><% }) %>
+<h2>Reports & Complaints</h2>
+<% reports.forEach(r=>{ %><article class="card"><p><%= r.reason %> against <%= r.targetUserId %> - <%= r.status %></p></article><% }) %>
+<%- include('../partials/footer') %>

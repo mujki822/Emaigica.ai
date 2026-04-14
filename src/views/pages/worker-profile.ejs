@@ -1,0 +1,21 @@
+<%- include('../partials/header', { title: worker.name }) %>
+<section class="profile">
+  <h1><%= worker.name %> <% if(worker.verified){ %><span class="badge verified">Verified Shield</span><% } %></h1>
+  <p><strong><%= worker.category %></strong> • <%= worker.city %> • <%= worker.experience %> years experience</p>
+  <p>₹<%= worker.ratePerHour %>/hour | ⭐ <%= worker.rating %> (<%= worker.reviewsCount %> reviews)</p>
+  <p><%= worker.bio %></p>
+  <p>Languages: <%= worker.languages.join(', ') %></p>
+  <p>Skills: <%= worker.skills.join(', ') %></p>
+  <p>Availability: <%= worker.timings %> • <%= worker.availability %></p>
+  <p>Completed Jobs: <%= worker.completedJobs %></p>
+  <div class="hero-actions">
+    <form action="/api/bookings" method="post"><input type="hidden" name="workerId" value="<%= worker.id %>"><input type="hidden" name="customerId" value="c1"><input type="hidden" name="amount" value="<%= worker.ratePerHour %>"><button class="btn">Hire</button></form>
+    <a class="btn ghost" href="/chat">Message</a>
+  </div>
+  <h3>Portfolio</h3><ul><% worker.portfolio.forEach(p=>{ %><li><%= p %></li><% }) %></ul>
+</section>
+<section><h2>Reviews</h2>
+  <% if(!workerReviews.length){ %><p>No reviews yet.</p><% } %>
+  <% workerReviews.forEach(r=>{ %><article class="card"><p>⭐ <%= r.stars %>/5</p><p><%= r.text %></p></article><% }) %>
+</section>
+<%- include('../partials/footer') %>

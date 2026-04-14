@@ -1,0 +1,12 @@
+<%- include('../partials/header', { title: mode === 'signup' ? 'Signup' : 'Login' }) %>
+<h1><%= mode === 'signup' ? 'Create Account' : 'Login' %></h1>
+<form class="form-grid" method="post" action="<%= mode === 'signup' ? '/api/auth/register' : '/api/auth/login' %>">
+  <select name="role"><option value="customer">Customer</option><option value="worker">Worker</option></select>
+  <input type="email" name="email" placeholder="Email" required />
+  <input type="password" name="password" placeholder="Password" required />
+  <input name="phone" placeholder="Phone" required />
+  <input placeholder="OTP placeholder" />
+  <button class="btn"><%= mode === 'signup' ? 'Signup' : 'Login' %></button>
+  <button type="button" class="btn ghost">Social login placeholder</button>
+</form>
+<%- include('../partials/footer') %>

@@ -1,0 +1,15 @@
+:root{--bg:#f6f8fc;--text:#1f2937;--primary:#0f4cc9;--accent:#ff7a00;--card:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text)}
+.container{max-width:1120px;margin:auto;padding:16px}.topbar{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0}
+.nav-wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:800;text-decoration:none;color:var(--primary)}
+nav a{margin:0 8px;color:#334155;text-decoration:none}.btn{background:var(--primary);color:#fff;border:none;padding:10px 14px;border-radius:10px;text-decoration:none;display:inline-block}
+.btn.ghost{background:#fff;color:var(--primary);border:1px solid var(--primary)}.btn.small{padding:6px 10px;font-size:14px}
+.hero{background:linear-gradient(135deg,#0f4cc9,#152b6b);padding:32px;border-radius:18px;color:#fff;margin:20px 0}.hero h1{margin-top:0;font-size:40px}
+.search-grid,.filters,.form-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:12px 0}
+input,select,textarea{padding:10px;border:1px solid #d1d5db;border-radius:10px;width:100%}
+.grid{display:grid;gap:12px}.cards{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.card{background:var(--card);border-radius:14px;padding:14px;border:1px solid #e5e7eb}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{padding:6px 10px;background:#e8efff;border-radius:999px}.badge{background:var(--accent);color:#fff;padding:3px 8px;border-radius:999px;font-size:12px}.verified{background:#16a34a}
+.footer{background:#111827;color:#d1d5db;padding:24px 0;margin-top:36px}.footer a{display:block;color:#cbd5e1;text-decoration:none;margin:4px 0}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.row-between{display:flex;justify-content:space-between;align-items:center}.chat-layout{display:grid;grid-template-columns:1fr 2fr;gap:12px}
+.error{background:#fff1f2;color:#be123c;padding:10px;border-radius:8px}
+@media (max-width:760px){nav{display:flex;flex-wrap:wrap}.hero h1{font-size:28px}.chat-layout{grid-template-columns:1fr}}

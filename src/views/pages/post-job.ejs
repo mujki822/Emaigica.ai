@@ -1,0 +1,18 @@
+<%- include('../partials/header', { title: 'Post a Job' }) %>
+<h1>Post a Job</h1>
+<% if(errors){ %><div class="error"><% errors.forEach(e=>{ %><p><%= e %></p><% }) %></div><% } %>
+<form method="post" class="form-grid">
+<input name="title" placeholder="Job title" value="<%= values.title || '' %>" required />
+<select name="category" required><option value="">Category</option><% categories.forEach(c=>{ %><option <%= values.category===c?'selected':'' %>><%= c %></option><% }) %></select>
+<textarea name="description" placeholder="Description" required><%= values.description || '' %></textarea>
+<select name="city" required><option value="">City</option><% cities.forEach(c=>{ %><option <%= values.city===c?'selected':'' %>><%= c %></option><% }) %></select>
+<input name="location" placeholder="Exact location" value="<%= values.location || '' %>" />
+<input type="datetime-local" name="dateTime" value="<%= values.dateTime || '' %>" />
+<input type="number" name="budget" placeholder="Budget INR" value="<%= values.budget || '' %>" />
+<select name="urgency"><option>Normal</option><option>High</option><option>Urgent</option></select>
+<input name="requiredExperience" placeholder="Required experience" value="<%= values.requiredExperience || '' %>" />
+<input type="number" name="workersNeeded" placeholder="No. of workers" value="<%= values.workersNeeded || 1 %>" />
+<input placeholder="Photo upload (placeholder only)" disabled />
+<button class="btn">Submit Job</button>
+</form>
+<%- include('../partials/footer') %>

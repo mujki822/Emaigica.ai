@@ -1,0 +1,16 @@
+<%- include('../partials/header', { title: 'KaamWala | Home' }) %>
+<section class="hero">
+  <h1>Trusted local workers, on demand</h1>
+  <p>Plumber se mechanic tak, apne area ke verified workers instantly hire karo.</p>
+  <form action="/workers" class="search-grid">
+    <input name="category" placeholder="Service e.g. Electrician" />
+    <select name="city"><option value="All">Select city</option><% cities.forEach(city => { %><option><%= city %></option><% }) %></select>
+    <button class="btn">Hire a Worker</button>
+  </form>
+  <div class="hero-actions"><a class="btn" href="/jobs/post">Post a Job</a><a class="btn ghost" href="/auth/signup">Join as Worker</a></div>
+</section>
+<section><h2>Popular Categories</h2><div class="chips"><% categories.forEach(c=>{ %><span class="chip"><%= c %></span><% }) %></div></section>
+<section><h2>Top Rated Workers</h2><div class="grid cards"><% topWorkers.forEach(w=>{ %><article class="card"><h3><%= w.name %></h3><p><%= w.category %> • <%= w.city %></p><p>₹<%= w.ratePerHour %>/hr | ⭐ <%= w.rating %> (<%= w.reviewsCount %>)</p><a class="btn small" href="/workers/<%= w.id %>">View Profile</a></article><% }) %></div></section>
+<section><h2>Recent Jobs</h2><div class="grid cards"><% recentJobs.forEach(j=>{ %><article class="card"><h3><%= j.title %></h3><p><%= j.city %> • ₹<%= j.budget %></p><span class="badge"><%= j.urgency %></span></article><% }) %></div></section>
+<section class="trust"><h2>Why KaamWala?</h2><ul><li>✅ Verified badges & ID check placeholders</li><li>✅ Booking & live status tracking</li><li>✅ In-app chat + chatbot negotiation</li><li>✅ Safety tips and complaint system</li></ul></section>
+<%- include('../partials/footer') %>
